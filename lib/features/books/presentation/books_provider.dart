@@ -6,7 +6,6 @@ import '../domain/book_models.dart';
 
 typedef BooksQuery = ({int page, int limit, String? simulateError});
 
-// autoDispose untuk provider level layar sesuai standar LSKK.
 final booksProvider = FutureProvider.autoDispose
     .family<ResponseEntity<List<Book>>, BooksQuery>((ref, query) {
       return ref
@@ -16,9 +15,9 @@ final booksProvider = FutureProvider.autoDispose
             limit: query.limit,
             simulateError: query.simulateError,
           );
-    });
+    }, retry: (retryCount, error) => null);
 
 final bookDetailProvider = FutureProvider.autoDispose
     .family<ResponseEntity<Book>, int>((ref, id) {
       return ref.watch(bookRepositoryProvider).getBookById(id);
-    });
+    }, retry: (retryCount, error) => null);

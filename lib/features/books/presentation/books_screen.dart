@@ -17,6 +17,8 @@ class BooksScreen extends ConsumerStatefulWidget {
 
 class _BooksScreenState extends ConsumerState<BooksScreen> {
   static const int _pageSize = 6;
+  static const Color _brandRed = Color(0xFFDC2626);
+  static const Color _borderLight = Color(0xFFE5E7EB);
 
   int _page = 1;
   String? _simulateError;
@@ -93,6 +95,8 @@ class _BooksScreenState extends ConsumerState<BooksScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: _brandRed,
+        foregroundColor: Colors.white,
         onPressed: _openAddBook,
         icon: const Icon(Icons.add),
         label: const Text('Tambah Buku'),
@@ -106,9 +110,9 @@ class _BooksScreenState extends ConsumerState<BooksScreen> {
                   horizontal: 16,
                   vertical: 10,
                 ),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surface,
-                  border: Border(top: BorderSide(color: Colors.grey.shade300)),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  border: Border(top: BorderSide(color: _borderLight)),
                 ),
                 child: Row(
                   children: [
@@ -124,8 +128,8 @@ class _BooksScreenState extends ConsumerState<BooksScreen> {
                       style: IconButton.styleFrom(
                         side: BorderSide(
                           color: meta.page > 1
-                              ? Colors.grey.shade400
-                              : Colors.grey.shade200,
+                              ? const Color(0xFFD1D5DB)
+                              : _borderLight,
                         ),
                       ),
                       onPressed: meta.page > 1
@@ -139,8 +143,8 @@ class _BooksScreenState extends ConsumerState<BooksScreen> {
                       style: IconButton.styleFrom(
                         side: BorderSide(
                           color: meta.page < meta.totalPages
-                              ? Colors.grey.shade400
-                              : Colors.grey.shade200,
+                              ? const Color(0xFFD1D5DB)
+                              : _borderLight,
                         ),
                       ),
                       onPressed: meta.page < meta.totalPages
@@ -188,7 +192,7 @@ class _BooksScreenState extends ConsumerState<BooksScreen> {
               ),
             ),
           ),
-          const Divider(height: 16),
+          const Divider(height: 16, color: _borderLight),
           Expanded(
             child: booksAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
@@ -198,10 +202,10 @@ class _BooksScreenState extends ConsumerState<BooksScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.error_outline,
                         size: 48,
-                        color: Colors.red.shade700,
+                        color: _brandRed,
                       ),
                       const SizedBox(height: 12),
                       Text(
@@ -242,12 +246,29 @@ class _BooksScreenState extends ConsumerState<BooksScreen> {
                     itemBuilder: (context, index) {
                       final book = books[index];
                       return Card(
+                        color: Colors.white,
+                        surfaceTintColor: Colors.transparent,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: const BorderSide(color: _borderLight),
+                        ),
                         margin: const EdgeInsets.only(bottom: 10),
                         clipBehavior: Clip.antiAlias,
                         child: ListTile(
                           title: Text(book.title),
                           subtitle: Text('Penulis: ${book.author}'),
-                          trailing: Chip(label: Text('${book.year}')),
+                          trailing: Chip(
+                            label: Text(
+                              '${book.year}',
+                              style: const TextStyle(
+                                color: Color(0xFF334155),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            backgroundColor: Colors.white,
+                            side: const BorderSide(color: Color(0xFFCBD5E1)),
+                          ),
                           onTap: () => context.push('/books/${book.id}'),
                         ),
                       );

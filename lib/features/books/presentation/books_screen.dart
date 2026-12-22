@@ -23,11 +23,8 @@ class _BooksScreenState extends ConsumerState<BooksScreen> {
   int _page = 1;
   String? _simulateError;
 
-  BooksQuery get _currentQuery => (
-    page: _page,
-    limit: _pageSize,
-    simulateError: _simulateError,
-  );
+  BooksQuery get _currentQuery =>
+      (page: _page, limit: _pageSize, simulateError: _simulateError);
 
   Future<void> _openAddBook() async {
     final created = await context.push<bool>('/books/add');

@@ -59,12 +59,7 @@ class MockApiInterceptor extends Interceptor {
       'author': 'Robert T. Kiyosaki',
       'year': 2001,
     },
-    {
-      'id': 12,
-      'title': 'Rumah untuk Alie',
-      'author': 'Lenn Liu',
-      'year': 2024,
-    },
+    {'id': 12, 'title': 'Rumah untuk Alie', 'author': 'Lenn Liu', 'year': 2024},
   ];
 
   int _nextId = 13;

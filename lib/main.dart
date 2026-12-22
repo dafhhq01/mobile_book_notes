@@ -50,12 +50,9 @@ class MobileBookNotesApp extends ConsumerWidget {
             side: const BorderSide(color: borderLight),
           ),
         ),
-        dividerTheme: const DividerThemeData(
-          color: borderLight,
-          thickness: 1,
-        ),
+        dividerTheme: const DividerThemeData(color: borderLight, thickness: 1),
         snackBarTheme: const SnackBarThemeData(
-          backgroundColor: Color(0xFFDC2626), 
+          backgroundColor: Color(0xFFDC2626),
           contentTextStyle: TextStyle(color: Colors.white),
         ),
       ),
